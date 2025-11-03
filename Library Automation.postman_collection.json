@@ -1,0 +1,208 @@
+{
+	"info": {
+		"_postman_id": "e514a8dc-7bd3-4035-a30b-8795e436fed5",
+		"name": "Library Automation",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49116472",
+		"_collection_link": "https://emanfraihat19-9787249.postman.co/workspace/emanfraihat19's-Workspace~7490a2c5-32ac-4cb8-8c68-30d903098016/collection/49116472-e514a8dc-7bd3-4035-a30b-8795e436fed5?action=share&source=collection_link&creator=49116472"
+	},
+	"item": [
+		{
+			"name": "get book by id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"hello from the post respone\")"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/GetBook.php?ID=232807",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"GetBook.php"
+					],
+					"query": [
+						{
+							"key": "ID",
+							"value": "232807"
+						}
+					]
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": []
+		},
+		{
+			"name": "add book",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let newbookname =pm.variables.replaceIn('{{$randomColor}}')+\" \"+pm.variables.replaceIn('{{$randomMonth}}')\r",
+							"let newisbn =pm.variables.replaceIn('{{$randomInt}}')\r",
+							"let newaisle =pm.variables.replaceIn('{{$randomInt}}')\r",
+							"let newauther =pm.variables.replaceIn('{{$randomFullName}}')\r",
+							"\r",
+							"console.log(pm.variables.replaceIn('{{$randomFullName}}'))\r",
+							"\r",
+							"pm.collectionVariables.set(\"bookNameVar\", newbookname)\r",
+							"pm.collectionVariables.set(\"ISBNVAR\", newisbn)\r",
+							"pm.collectionVariables.set(\"AisleVar\", newaisle)\r",
+							"pm.collectionVariables.set(\"AutherVar\", newauther)"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let myresponse = pm.response.json();",
+							"",
+							"pm.test(\"Check if the message is 'successfully added'\", function () {",
+							"",
+							"    pm.expect(myresponse.Msg).to.eql(\"successfully added\")",
+							"})",
+							"",
+							"pm.test(\"this is to check the status is 200\", function(){",
+							"",
+							"    pm.response.to.have.status(200)",
+							"",
+							"",
+							"})",
+							"",
+							"pm.collectionVariables.set(\"NewGeneratedID\", myresponse.ID)",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"name\":\"{{bookNameVar}}\",\n\"isbn\":\"{{ISBNVAR}}\",\n\"aisle\":\"{{AisleVar}}\",\n\"author\":\"{{AutherVar}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/Addbook.php",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"Addbook.php"
+					]
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "delete book",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"ID\" : \"{{NewGeneratedID}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/DeleteBook.php",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"DeleteBook.php"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		},
+		{
+			"key": "bookNameVar",
+			"value": ""
+		},
+		{
+			"key": "ISBNVAR",
+			"value": ""
+		},
+		{
+			"key": "AisleVar",
+			"value": ""
+		},
+		{
+			"key": "AutherVar",
+			"value": ""
+		},
+		{
+			"key": "NewGeneratedID",
+			"value": ""
+		}
+	]
+}
